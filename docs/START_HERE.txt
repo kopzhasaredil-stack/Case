@@ -1,0 +1,14 @@
+CASE 11 — WAREHOUSE MANAGEMENT SYSTEM
+Орындаған: Копжасар Еділ | Тексерген: Зұпар А.М | 26 Lab | SQL
+
+Project structure:
+- ../sql/01_schema.sql — create the database and its tables.
+- ../sql/02_seed_data.sql — insert sample warehouse data.
+- ../sql/03_analytics_queries.sql — analytics, JOIN, GROUP BY, HAVING, CASE and KPI queries.
+- ../sql/04_demo_dml.sql — transaction-based DML demonstration.
+- final_report.docx — final written report.
+- presentation.pptx — presentation slides.
+- erd.png — entity relationship diagram.
+
+Execution order: 01_schema.sql → 02_seed_data.sql → 03_analytics_queries.sql.
+Run 04_demo_dml.sql separately for demonstration. MySQL 8.0+ required.
