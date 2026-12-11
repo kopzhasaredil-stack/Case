@@ -1,6 +1,18 @@
 CASE 11 — WAREHOUSE MANAGEMENT SYSTEM
-Орындаған: Копжасар Еділ | Тексерген: Зұпар А.М | 26 Lab | SQL
-MySQL 8.0+ қажет.
-Орындау реті: 01_schema.sql, 02_seed_data.sql, 03_analytics_queries.sql.
-04_demo_dml.sql — демонстрациялық транзакция, соңында ROLLBACK жасайды.
-Толық есеп, презентация және ERD бастапқы ZIP жинағында берілген.
+Орындаған: Копжасар Еділ
+Тексерген: Зұпар А.М
+Тобы: 26 Lab | Пән: SQL | MySQL 8.0+
+
+ЖҰМЫС РЕТІ:
+1) sql/01_schema.sql
+2) sql/02_seed_data.sql
+3) sql/03_analytics_queries.sql
+4) sql/04_demo_dml.sql — бөлек, тест базасында ғана (ROLLBACK бар).
+
+ҚҰЖАТТАР:
+- docs/final_report.md — толық есеп
+- docs/presentation.md — 10 слайдтық презентация мәтіні
+- docs/erd.md — ERD диаграммасы (Mermaid)
+- README.md — жоба сипаттамасы мен папка құрылымы
+
+Word (.docx), PowerPoint (.pptx) және ERD графикалық файлдары осы жобаға арналған толық ZIP архивінде берілген.
