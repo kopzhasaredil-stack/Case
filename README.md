@@ -1,64 +1,63 @@
-# CASE 11 — Warehouse Management System
+# CASE 11 - Warehouse Management System
 
-**Орындаған:** Копжасар Еділ  
-**Тексерген:** Зұпар А.М  
-**Тобы:** 26 Lab  
-**Пән:** SQL  
-**DBMS:** MySQL 8.0+
+**Орындаған:** Копжасар Еділ | **Тексерген:** Зұпар А.М | **Тобы:** 26 Lab | **Пән:** SQL
 
-## Repository structure
+## Project structure
 
 ```text
 Case/
 ├── README.md
-├── sql/
-│   ├── 01_schema.sql
-│   ├── 02_seed_data.sql
-│   ├── 03_analytics_queries.sql
-│   └── 04_demo_dml.sql
-└── docs/
-    ├── START_HERE.txt
-    ├── final_report.md
-    ├── presentation.md
-    └── erd.md
+├── docs/
+│   ├── project_brief.md
+│   ├── database_documentation.md
+│   ├── erd_source.md
+│   ├── final_report.md
+│   └── presentation.md
+├── database/
+│   ├── 01_create_tables.sql
+│   ├── 02_insert_data.sql
+│   └── 03_constraints.sql
+├── queries/
+│   ├── 01_basic_queries.sql
+│   ├── 02_filtering.sql
+│   ├── 03_aggregation.sql
+│   ├── 04_joins.sql
+│   ├── 05_case_update_delete.sql
+│   └── 06_business_analysis.sql
+├── results/
+│   ├── query_results/
+│   └── analysis_summary.md
+└── presentation/
+    ├── final_presentation.md
+    └── README.md
 ```
 
 ## Project overview
 
-A relational database for a distributor's central and regional warehouses. The model covers warehouse locations, categories, suppliers, products, employees, stock balances and movements, purchase orders, goods receipts, inter-warehouse transfers and inventory checks.
+CASE 11 designs a MySQL relational database for a distributor's central and regional warehouses. The model covers warehouse locations, categories, suppliers, products, employees, stock balances and movements, purchase orders, goods receipts, transfers and inventory reconciliation. It includes 15 core tables, synthetic sample data, SQL analytics, an ERD source, report and presentation content, and CSV KPI extracts.
 
-## Execution order
+## Run sequence
 
-Run the scripts in MySQL Workbench or MySQL CLI:
+1. database/01_create_tables.sql
+2. database/03_constraints.sql
+3. database/02_insert_data.sql
+4. Run the six query scripts in queries/.
 
-1. `sql/01_schema.sql` — creates the `warehouse_management` database and 15 tables.
-2. `sql/02_seed_data.sql` — inserts synthetic demonstration data.
-3. `sql/03_analytics_queries.sql` — runs filtering, aggregation, GROUP BY/HAVING, JOIN, CASE and KPI examples.
-4. `sql/04_demo_dml.sql` — optional DML demonstration; run separately on a test database. It ends with ROLLBACK.
+Target DBMS: MySQL 8.0+. The schema script drops and recreates the coursework tables; use a test schema only. The GitHub schema SQL includes the table integrity declarations. database/03_constraints.sql lists/validates the installed constraint metadata.
 
-**Important:** the schema script drops and recreates the project's tables. Do not run it against a production database.
+## Query coverage
 
-## SQL topics
-
-- Filtering: WHERE, BETWEEN, IN, LIKE, ORDER BY, LIMIT
-- Aggregation: COUNT, SUM, AVG, MIN, MAX
-- GROUP BY and HAVING
-- INNER, LEFT, RIGHT JOIN and FULL OUTER JOIN equivalent via UNION
-- Multi-table JOINs and CASE WHEN
-- UPDATE, DELETE, ALTER TABLE and DROP TABLE examples
-- Inventory value, low-stock alerts, deadstock and supplier ranking KPIs
+Basic SELECT, filtering, aggregates, GROUP BY/HAVING, INNER/LEFT/RIGHT JOIN, UNION-based FULL OUTER JOIN equivalent, multi-table joins, CASE, safe DML/DDL examples, stock valuation, reorder alerts, deadstock, supplier scorecards, procurement and audit analysis.
 
 ## Documentation
 
-- [Full report](docs/final_report.md)
-- [10-slide presentation content](docs/presentation.md)
-- [ERD relationship diagram](docs/erd.md)
-- [Getting started](docs/START_HERE.txt)
+- docs/project_brief.md - goals, scope and design decisions.
+- docs/database_documentation.md - 15-table catalogue and relationships.
+- docs/erd_source.md - editable ERD source; the ERD image is included in the complete deliverable ZIP.
+- docs/final_report.md - report text; the final PDF is included in the complete deliverable ZIP.
+- docs/presentation.md and presentation/final_presentation.md - 10-slide deck content; PDF/PPTX exports are included in the complete deliverable ZIP.
+- results/analysis_summary.md and results/query_results/ - sample KPI outputs.
 
-This repository contains editable Markdown documentation for the report and presentation and a Mermaid ERD. The complete ZIP package supplied with the project contains the original Word report (`.docx`), PowerPoint presentation (`.pptx`) and graphical ERD image (`.png`).
+**Binary deliverables:** ERD PNG, final_report.pdf and final_presentation.pdf / editable PPTX are supplied inside the complete project archive linked in the ChatGPT handoff, because this connected GitHub publishing interface accepts UTF-8 text files but does not expose binary upload attachments.
 
-## Data model
-
-15 core tables: `warehouses`, `warehouse_locations`, `categories`, `suppliers`, `products`, `employees`, `warehouse_stock`, `stock_movements`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items`, `stock_transfers`, `stock_transfer_items`, `inventory_checks`.
-
-Primary and foreign keys define relationships. UNIQUE, NOT NULL, DEFAULT and CHECK constraints help maintain data integrity. All sample records are synthetic and intended for education.
+Sample records are synthetic and are intended for educational use only.
