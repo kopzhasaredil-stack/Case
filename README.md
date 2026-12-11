@@ -6,7 +6,7 @@
 **Пән:** SQL  
 **DBMS:** MySQL 8.0+
 
-## Repository structure
+## Толық жоба құрылымы
 
 ```text
 Case/
@@ -18,55 +18,42 @@ Case/
 │   └── 04_demo_dml.sql
 └── docs/
     ├── START_HERE.txt
-    ├── final_report.docx
-    ├── presentation.pptx
-    └── erd.webp
+    ├── final_report.md
+    ├── presentation.md
+    └── erd.md
 ```
 
-## Project overview
+## Жоба туралы
+Дистрибьюторлық компанияның орталық және өңірлік қоймаларындағы тауар қорын басқаруға арналған реляциялық деректер қоры. Модель қойма орындарын, санаттар мен жеткізушілерді, өнімдер мен қызметкерлерді, қор қалдықтары мен қозғалысын, сатып алу тапсырыстарын, тауар қабылдауын, қоймааралық ауыстыруды және түгендеуді қамтиды.
 
-A relational database for a distributor's central and regional warehouses. The system models warehouses and storage locations, product categories, suppliers, employees, inventory balances, stock movements, purchase orders, goods receipts, inter-warehouse transfers and inventory checks.
+## Орындау тәртібі
+MySQL Workbench немесе MySQL CLI ішінде келесі файлдарды ретімен орындаңыз:
 
-## Database model
+1. `sql/01_schema.sql` — `warehouse_management` деректер қорын және 15 кестені жасайды.
+2. `sql/02_seed_data.sql` — демонстрациялық тест деректерін енгізеді.
+3. `sql/03_analytics_queries.sql` — аналитикалық SQL сұраныстарын іске қосады.
 
-The schema contains 15 core tables: `warehouses`, `warehouse_locations`, `categories`, `suppliers`, `products`, `employees`, `warehouse_stock`, `stock_movements`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items`, `stock_transfers`, `stock_transfer_items`, `inventory_checks`.
+`sql/04_demo_dml.sql` файлын DML командаларын көрсету үшін тест деректер қорында бөлек орындаңыз. Соңында транзакция ROLLBACK болады. Schema скрипті жобаның кестелерін қайта жасайды, сондықтан production базасында орындамаңыз.
 
-Primary and foreign keys enforce relationships. UNIQUE, NOT NULL, DEFAULT and CHECK constraints protect data quality. The ERD diagram is stored in `docs/erd.webp`.
-
-## Run the project
-
-Open MySQL Workbench or MySQL CLI and execute in this order:
-
-1. `sql/01_schema.sql` — creates database `warehouse_management` and all tables.
-2. `sql/02_seed_data.sql` — inserts sample entities and demonstration data.
-3. `sql/03_analytics_queries.sql` — run the required analytical queries and KPI reports.
-
-Run `sql/04_demo_dml.sql` separately to demonstrate UPDATE, DELETE, ALTER and DROP in a transaction. It ends with ROLLBACK for the two persistent UPDATE statements. Use a test database only.
-
-## Included SQL topics
-
-- Filtering: WHERE, BETWEEN, IN, LIKE, ORDER BY, LIMIT
-- Aggregations: COUNT, SUM, AVG, MIN, MAX
-- GROUP BY and HAVING
-- INNER, LEFT and RIGHT JOIN; FULL OUTER JOIN equivalent using UNION
-- Multi-table JOINs
+## SQL тақырыптары
+- SELECT және сүзу: WHERE, BETWEEN, IN, LIKE, ORDER BY, LIMIT
+- Агрегаттар: COUNT, SUM, AVG, MIN, MAX
+- GROUP BY және HAVING
+- INNER, LEFT, RIGHT JOIN және UNION арқылы FULL OUTER JOIN баламасы
+- Көп кестелі JOIN
 - CASE WHEN
-- UPDATE, DELETE, ALTER TABLE, DROP TABLE
-- Inventory value, low-stock alerts, deadstock and supplier ranking KPIs
+- UPDATE, DELETE, ALTER TABLE, DROP TABLE мысалдары
+- Қор құны, азайған қалдық, deadstock және жеткізушілер рейтингі KPI
 
-## Business workflows
+## Құжаттама
+- [Толық есеп — final_report.md](docs/final_report.md)
+- [Қорғау презентациясының 10 слайды — presentation.md](docs/presentation.md)
+- [ERD диаграммасы — erd.md](docs/erd.md)
+- [Іске қосу нұсқаулығы — START_HERE.txt](docs/START_HERE.txt)
 
-- Purchase products from suppliers and receive deliveries.
-- Record received goods in warehouse storage locations.
-- Track on-hand and reserved stock.
-- Transfer products between warehouses.
-- Compare counted quantities with system balances.
-- Flag items below their reorder levels.
+Word есебі (`.docx`), PowerPoint презентациясы (`.pptx`) және графикалық ERD суреті толық ZIP жинағында да бар: [ZIP архивті осы чаттан жүктеу](sandbox:/mnt/data/CASE11_Warehouse_Management_Kopzhasar_Edil.zip).
 
-## Project documentation
+## Деректер қорының моделі
+15 негізгі кесте: `warehouses`, `warehouse_locations`, `categories`, `suppliers`, `products`, `employees`, `warehouse_stock`, `stock_movements`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items`, `stock_transfers`, `stock_transfer_items`, `inventory_checks`.
 
-- `docs/final_report.docx` — written report.
-- `docs/presentation.pptx` — presentation.
-- `docs/erd.webp` — entity relationship diagram.
-
-All sample records are synthetic and intended for educational use only. The schema script drops existing project tables before recreating them; do not run it against a production database.
+PK/FK байланыстары және UNIQUE, NOT NULL, DEFAULT, CHECK шектеулері деректер тұтастығын сақтауға арналған. Тест жазбалары синтетикалық және оқу мақсатына арналған.
