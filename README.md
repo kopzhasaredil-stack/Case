@@ -1,8 +1,8 @@
-# CASE 11 - Warehouse Management System
+# CASE 11 — Қойма басқару жүйесі (Warehouse Management System)
 
-**Орындаған:** Копжасар Еділ | **Тексерген:** Зұпар А.М | **Тобы:** 26 Lab | **Пән:** SQL
+**Орындаған:** Копжасар Еділ | **Тексерген:** Зұпар А.М | **Тобы:** 26 Lab | **Пәні:** SQL
 
-## Project structure
+## Жоба құрылымы
 
 ```text
 Case/
@@ -32,32 +32,34 @@ Case/
     └── README.md
 ```
 
-## Project overview
+## Жоба туралы
 
-CASE 11 designs a MySQL relational database for a distributor's central and regional warehouses. The model covers warehouse locations, categories, suppliers, products, employees, stock balances and movements, purchase orders, goods receipts, transfers and inventory reconciliation. It includes 15 core tables, synthetic sample data, SQL analytics, an ERD source, report and presentation content, and CSV KPI extracts.
+CASE 11 — дистрибьюторлық компанияның орталық және аймақтық қоймаларын басқаруға арналған MySQL реляциялық деректер қорын жобалау жұмысы. Деректер қоры қоймалардың орналасуын, тауар санаттарын, жеткізушілерді, өнімдерді, қызметкерлерді, тауар қалдықтары мен қозғалысын, сатып алу тапсырыстарын, тауар қабылдауды, қоймалар арасындағы ауыстыруды және түгендеуді қамтиды.
 
-## Run sequence
+Жоба 15 негізгі кестеден, оқу мақсатында жасалған тестілік мәліметтерден, SQL талдау сұраныстарынан, ERD диаграммасының бастапқы сипаттамасынан, есеп пен презентация материалдарынан және CSV форматындағы талдау нәтижелерінен тұрады.
 
-1. database/01_create_tables.sql
-2. database/03_constraints.sql
-3. database/02_insert_data.sql
-4. Run the six query scripts in queries/.
+## Іске қосу реті
 
-Target DBMS: MySQL 8.0+. The schema script drops and recreates the coursework tables; use a test schema only. The GitHub schema SQL includes the table integrity declarations. database/03_constraints.sql lists/validates the installed constraint metadata.
+1. `database/01_create_tables.sql` — кестелерді құру.
+2. `database/03_constraints.sql` — орнатылған шектеулер туралы ақпаратты тексеру.
+3. `database/02_insert_data.sql` — бастапқы тестілік мәліметтерді енгізу.
+4. `queries/` бумасындағы алты SQL сұраныс файлын орындау.
 
-## Query coverage
+**Қолданылатын ДҚБЖ:** MySQL 8.0 немесе одан жоғары нұсқасы. Кестелерді құру скрипті оқу жобасының кестелерін өшіріп, қайта жасайды. Сондықтан оны тек тестілік деректер қорында орындаңыз. Кестелердің тұтастығын қамтамасыз ететін шектеулер схема скриптіне енгізілген. `database/03_constraints.sql` орнатылған шектеулердің метадеректерін көрсетіп, тексеруге арналған.
 
-Basic SELECT, filtering, aggregates, GROUP BY/HAVING, INNER/LEFT/RIGHT JOIN, UNION-based FULL OUTER JOIN equivalent, multi-table joins, CASE, safe DML/DDL examples, stock valuation, reorder alerts, deadstock, supplier scorecards, procurement and audit analysis.
+## SQL сұраныстарының қамту аясы
 
-## Documentation
+Жобада SELECT, сүзгілеу, агрегаттық функциялар, GROUP BY/HAVING, INNER/LEFT/RIGHT JOIN, UNION арқылы FULL OUTER JOIN баламасын құру, бірнеше кестені байланыстыру, CASE, қауіпсіз DML/DDL мысалдары, тауар қорының құнын есептеу, қайта тапсырыс ескертулері, баяу қозғалатын тауарларды талдау, жеткізушілер көрсеткіштері, сатып алу және түгендеу талдауы қамтылған.
 
-- docs/project_brief.md - goals, scope and design decisions.
-- docs/database_documentation.md - 15-table catalogue and relationships.
-- docs/erd_source.md - editable ERD source; the ERD image is included in the complete deliverable ZIP.
-- docs/final_report.md - report text; the final PDF is included in the complete deliverable ZIP.
-- docs/presentation.md and presentation/final_presentation.md - 10-slide deck content; PDF/PPTX exports are included in the complete deliverable ZIP.
-- results/analysis_summary.md and results/query_results/ - sample KPI outputs.
+## Құжаттама
 
-**Binary deliverables:** ERD PNG, final_report.pdf and final_presentation.pdf / editable PPTX are supplied inside the complete project archive linked in the ChatGPT handoff, because this connected GitHub publishing interface accepts UTF-8 text files but does not expose binary upload attachments.
+- `docs/project_brief.md` — жобаның мақсаты, міндеттері, қолданылу аясы және жобалық шешімдері.
+- `docs/database_documentation.md` — 15 кестенің сипаттамасы және олардың байланыстары.
+- `docs/erd_source.md` — ERD диаграммасының өңдеуге болатын бастапқы мәтіні; диаграмманың PNG суреті толық жоба архивінде берілген.
+- `docs/final_report.md` — жобаның қорытынды есебінің мәтіні; PDF нұсқасы толық жоба архивінде берілген.
+- `docs/presentation.md` және `presentation/final_presentation.md` — 10 слайдтық таныстырылым мазмұны; PDF және өңдеуге болатын PPTX нұсқалары толық жоба архивінде берілген.
+- `results/analysis_summary.md` және `results/query_results/` — үлгілік KPI нәтижелері.
 
-Sample records are synthetic and are intended for educational use only.
+**Екілік форматтағы материалдар:** ERD PNG суреті, `final_report.pdf`, `final_presentation.pdf` және өңдеуге болатын PPTX файлы толық жоба ZIP архивіне енгізілген. Бұл GitHub жариялау интерфейсі мәтіндік файлдарды ғана жүктеуге мүмкіндік береді.
+
+Жобаға енгізілген жазбалар оқу мақсатында жасалған синтетикалық мәліметтер болып табылады және нақты кәсіпорынның деректері емес.
