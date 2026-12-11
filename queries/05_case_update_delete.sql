@@ -1,4 +1,4 @@
--- CASE 11 | CASE logic and safe DML/DDL examples
+-- CASE 11 | CASE логикасы және DML/DDL командаларын қауіпсіз қолдану мысалдары
 USE warehouse_management;
 SELECT p.product_name,ws.quantity,ws.quantity-ws.reserved_quantity AS available_qty,p.reorder_level,CASE WHEN ws.quantity=0 THEN 'OUT OF STOCK' WHEN ws.quantity-ws.reserved_quantity<=p.reorder_level THEN 'REORDER' ELSE 'SUFFICIENT' END AS stock_status FROM warehouse_stock ws JOIN products p ON p.product_id=ws.product_id;
 SELECT supplier_name,rating,CASE WHEN rating>=4.7 THEN 'A' WHEN rating>=4.3 THEN 'B' ELSE 'C' END AS supplier_segment FROM suppliers;
