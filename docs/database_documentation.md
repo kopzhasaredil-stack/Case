@@ -1,38 +1,44 @@
-# Database Documentation
+# Деректер қорының құжаттамасы
 
-## Tables (15)
+## Кестелер тізімі (15)
 
-| Table | Purpose |
+| Кесте | Мақсаты |
 |---|---|
-| warehouses | Central and regional warehouse master data |
-| warehouse_locations | Zone, aisle, rack and shelf coordinates |
-| categories | Product categories |
-| suppliers | Supplier contacts and rating |
-| products | SKU, category, supplier, unit cost and reorder level |
-| employees | Warehouse employees and job roles |
-| warehouse_stock | Physical and reserved stock by location |
-| stock_movements | Receipt, issue, transfer and adjustment history |
-| purchase_orders | Purchase order header |
-| purchase_order_items | Purchase order lines |
-| goods_receipts | Goods receipt header |
-| goods_receipt_items | Received/damaged quantities and storage location |
-| stock_transfers | Inter-warehouse transfer header |
-| stock_transfer_items | Products and quantities in a transfer |
-| inventory_checks | System quantity versus counted quantity |
+| warehouses | Орталық және аймақтық қоймалар туралы негізгі мәліметтер |
+| warehouse_locations | Қойма аймағы, қатары, сөресі және ұяшығының орналасу деректері |
+| categories | Тауар санаттары |
+| suppliers | Жеткізушілердің байланыс деректері мен рейтингі |
+| products | SKU, санат, жеткізуші, бірлік құны және қайта тапсырыс деңгейі |
+| employees | Қойма қызметкерлері және олардың лауазымдары |
+| warehouse_stock | Орналасу орны бойынша нақты және резервтелген тауар қалдығы |
+| stock_movements | Қабылдау, шығару, ауыстыру және түзету тарихы |
+| purchase_orders | Сатып алу тапсырысының негізгі деректері |
+| purchase_order_items | Сатып алу тапсырысының тауар жолдары |
+| goods_receipts | Тауарды қабылдау құжатының негізгі деректері |
+| goods_receipt_items | Қабылданған және бүлінген тауар саны мен сақтау орны |
+| stock_transfers | Қоймалар арасындағы ауыстыру құжаты |
+| stock_transfer_items | Ауыстыруға енгізілген тауарлар мен олардың саны |
+| inventory_checks | Жүйедегі сан мен нақты санды салыстыру нәтижелері |
 
-## Core relationships
-One warehouse has multiple locations, employees and stock records. One category and supplier can relate to multiple products. Purchase orders, receipts and transfers have separate line-item tables. Products are referenced by stock positions, movement records and audit rows.
+## Негізгі байланыстар
 
-## Data integrity
-Primary keys identify records. Foreign keys enforce referential integrity. Unique rules protect SKUs, emails, receipt numbers, warehouse coordinates and document/product line pairs. Check rules enforce valid ratings, non-negative quantities and costs, positive movement quantities, and valid transfer/receipt quantities.
+Бір қоймада бірнеше сақтау орны, қызметкер және тауар қорының жазбасы болуы мүмкін. Бір санат пен бір жеткізуші бірнеше тауарға қатысты болуы мүмкін. Сатып алу тапсырыстары, қабылдау құжаттары және ауыстыру құжаттары жеке жол кестелерімен байланысады. Тауарлар қоймадағы қор жазбаларында, қозғалыс тарихында және түгендеу жазбаларында қолданылады.
 
-## Derived measures
-- available_quantity = quantity - reserved_quantity
-- inventory_value = quantity * unit_cost
-- difference_qty = counted_quantity - system_quantity
+## Деректер тұтастығы
 
-## Run order
-1. database/01_create_tables.sql
-2. database/03_constraints.sql
-3. database/02_insert_data.sql
-4. SQL files in queries/.
+Бастапқы кілттер (PRIMARY KEY) жазбаларды бірегей анықтайды. Сыртқы кілттер (FOREIGN KEY) кестелер арасындағы сілтемелердің дұрыстығын қамтамасыз етеді. UNIQUE шектеулері SKU, электрондық пошта, қабылдау нөмірі, қойма координаттары және құжат/тауар жолдарының қайталануын болдырмайды.
+
+CHECK шектеулері рейтингтердің рұқсат етілген мәндерін, теріс емес қалдықтар мен құндарды, оң қозғалыс көлемдерін және қабылдау/ауыстыру сандарының дұрыстығын тексереді.
+
+## Есептелетін көрсеткіштер
+
+- `available_quantity = quantity - reserved_quantity` — қолжетімді тауар саны.
+- `inventory_value = quantity * unit_cost` — тауар қорының құны.
+- `difference_qty = counted_quantity - system_quantity` — түгендеу кезіндегі айырмашылық.
+
+## Орындау реті
+
+1. `database/01_create_tables.sql`
+2. `database/03_constraints.sql`
+3. `database/02_insert_data.sql`
+4. `queries/` бумасындағы SQL файлдары.
