@@ -1,4 +1,4 @@
--- Sample and scalable test data for Case 11
+-- CASE 11 жобасына арналған үлгілік және кеңейтілетін тестілік деректер
 USE warehouse_management;
 
 INSERT INTO warehouses (warehouse_name,city,address,warehouse_type,capacity_units) VALUES
@@ -89,8 +89,8 @@ INSERT INTO inventory_checks (warehouse_id,product_id,employee_id,check_date,sys
 (2,8,3,'2026-11-29',16,15,'Damaged package found'),
 (3,2,4,'2026-11-28',6,6,'Matched');
 
--- Optional bulk data generator: creates 120 additional movement rows.
--- Run once after the sample inserts if larger test volume is needed.
+-- Қосымша көлемді деректер генераторы: тауар қозғалысының 120 қосымша жазбасын жасайды.
+-- Көбірек тестілік дерек қажет болса, үлгілік жазбалардан кейін бір рет орындаңыз.
 DELIMITER //
 CREATE PROCEDURE generate_demo_movements()
 BEGIN
