@@ -1,4 +1,4 @@
--- CASE 11 | Filtering patterns: WHERE, BETWEEN, IN, LIKE, ORDER BY, LIMIT
+-- CASE 11 | Сүзгілеу тәсілдері: WHERE, BETWEEN, IN, LIKE, ORDER BY, LIMIT
 USE warehouse_management;
 SELECT sku,product_name,unit_cost FROM products WHERE unit_cost BETWEEN 10000 AND 100000 ORDER BY unit_cost DESC;
 SELECT p.product_name,c.category_name FROM products p JOIN categories c ON c.category_id=p.category_id WHERE c.category_name IN ('Electronics','Accessories');
