@@ -1,4 +1,4 @@
--- CASE 11 | Aggregates, GROUP BY, HAVING
+-- CASE 11 | Агрегаттық функциялар, GROUP BY және HAVING
 USE warehouse_management;
 SELECT COUNT(*) AS product_count FROM products;
 SELECT SUM(quantity) AS physical_units,SUM(reserved_quantity) AS reserved_units FROM warehouse_stock;
