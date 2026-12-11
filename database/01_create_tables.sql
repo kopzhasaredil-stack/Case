@@ -1,6 +1,6 @@
--- CASE 11: WAREHOUSE MANAGEMENT SYSTEM
--- DBMS: MySQL 8.0+
--- Student: Копжасар Еділ | Group: 26 Lab
+-- CASE 11: ҚОЙМА БАСҚАРУ ЖҮЙЕСІ
+-- ДҚБЖ: MySQL 8.0+
+-- Орындаған: Копжасар Еділ | Тобы: 26 Lab
 CREATE DATABASE IF NOT EXISTS warehouse_management
   CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE warehouse_management;
