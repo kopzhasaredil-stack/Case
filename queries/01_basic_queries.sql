@@ -1,4 +1,4 @@
--- CASE 11 | Basic SELECT statements
+-- CASE 11 | SELECT негізгі сұраныстары
 USE warehouse_management;
 SELECT warehouse_id,warehouse_name,city,warehouse_type,capacity_units FROM warehouses ORDER BY city;
 SELECT sku,product_name,unit,unit_cost FROM products WHERE is_active=TRUE ORDER BY product_name;
