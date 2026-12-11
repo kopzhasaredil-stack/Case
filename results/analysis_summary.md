@@ -1,28 +1,30 @@
-# CASE 11 - Warehouse Analysis Summary
+# CASE 11 — Қойма жұмысының талдау қорытындысы
 
-These KPI values are calculated from the seeded warehouse_stock snapshot and product reference costs; they are not live operational metrics.
+Бұл KPI мәндері бастапқы тестілік деректерге енгізілген `warehouse_stock` кестесінің күйі мен өнімдердің анықтамалық құны негізінде есептелген. Олар нақты уақыттағы өндірістік көрсеткіштер емес.
 
-| KPI | Result |
+| Көрсеткіш | Нәтиже |
 |---|---:|
-| Warehouses represented | 3 |
-| Products represented in stock | 10 |
-| Stock-position rows | 12 |
-| Physical units | 290 |
-| Reserved units | 15 |
-| Available units | 275 |
-| Inventory value | KZT 22,002,500 |
-| Reorder alert positions | 5 |
+| Қамтылған қоймалар саны | 3 |
+| Қойма қорында көрсетілген өнімдер саны | 10 |
+| Қор позицияларының саны | 12 |
+| Нақты тауар бірліктері | 290 |
+| Резервтелген бірліктер | 15 |
+| Қолжетімді бірліктер | 275 |
+| Тауар қорының құны | 22 002 500 KZT |
+| Қайта тапсырыс туралы ескерту позициялары | 5 |
 
-## Inventory value by warehouse
-| Warehouse | Physical units | Reserved | Value |
+## Қоймалар бойынша тауар қорының құны
+
+| Қойма | Нақты бірлік | Резерв | Құны |
 |---|---:|---:|---:|
-| Almaty Central | 208 | 11 | KZT 16,606,500 |
-| Astana Regional | 54 | 3 | KZT 4,599,000 |
-| Shymkent Regional | 28 | 1 | KZT 797,000 |
+| Almaty Central | 208 | 11 | 16 606 500 KZT |
+| Astana Regional | 54 | 3 | 4 599 000 KZT |
+| Shymkent Regional | 28 | 1 | 797 000 KZT |
 
-## Interpretation
-- Almaty Central holds the largest share of stock value and merits priority in cycle-count planning.
-- Five warehouse/product positions are at or below reorder thresholds when reserved units are excluded.
-- The seeded inventory checks contain two one-unit shortages: Laptop Pro 14 at Almaty Central and Office chair at Astana Regional.
-- Procurement status in the sample is two Received, one Partial and one Sent.
-- Before creating a new purchase order, planners should check transferable excess inventory at other warehouses.
+## Нәтижелерді түсіндіру
+
+- Almaty Central қоймасында тауар қорының ең үлкен құны шоғырланған. Сондықтан циклдік түгендеуді жоспарлағанда осы қоймаға басымдық берген жөн.
+- Резервтелген бірліктерді есепке алмағанда, бес қойма/тауар позициясы қайта тапсырыс шегіне жеткен немесе одан төмендеген.
+- Бастапқы түгендеу жазбаларында екі бірліктен емес, екі бөлек позицияда бір-бір бірліктен тапшылық байқалады: Almaty Central қоймасындағы Laptop Pro 14 және Astana Regional қоймасындағы Office chair.
+- Үлгілік сатып алу тапсырыстарының күйі: екеуі «Қабылданды», біреуі «Ішінара», біреуі «Жіберілді».
+- Жаңа сатып алу тапсырысын жасамас бұрын, басқа қоймалардағы ауыстыруға болатын артық қорды тексеру ұсынылады.
