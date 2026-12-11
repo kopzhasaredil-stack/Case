@@ -1,3 +1,5 @@
-# Query Result Extracts
+# SQL сұраныстарының нәтижелері
 
-CSV files provide expected outputs derived from the synthetic seed dataset for the key inventory, replenishment, procurement, audit and supplier KPIs. They are reference snapshots; rerun the corresponding queries after changing the seed data.
+CSV файлдарында бастапқы синтетикалық тестілік деректер негізінде алынған тауар қоры, қайта тапсырыс беру, сатып алу, түгендеу және жеткізушілер көрсеткіштерінің күтілетін нәтижелері берілген.
+
+Бұл файлдар — белгілі бір уақыттағы анықтамалық көшірмелер. Бастапқы тестілік деректер өзгертілген жағдайда, сәйкес SQL сұраныстарын қайта орындау қажет.
