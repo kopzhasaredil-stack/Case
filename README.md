@@ -6,7 +6,7 @@
 **Пән:** SQL  
 **DBMS:** MySQL 8.0+
 
-## Толық жоба құрылымы
+## Repository structure
 
 ```text
 Case/
@@ -23,37 +23,42 @@ Case/
     └── erd.md
 ```
 
-## Жоба туралы
-Дистрибьюторлық компанияның орталық және өңірлік қоймаларындағы тауар қорын басқаруға арналған реляциялық деректер қоры. Модель қойма орындарын, санаттар мен жеткізушілерді, өнімдер мен қызметкерлерді, қор қалдықтары мен қозғалысын, сатып алу тапсырыстарын, тауар қабылдауын, қоймааралық ауыстыруды және түгендеуді қамтиды.
+## Project overview
 
-## Орындау тәртібі
-MySQL Workbench немесе MySQL CLI ішінде келесі файлдарды ретімен орындаңыз:
+A relational database for a distributor's central and regional warehouses. The model covers warehouse locations, categories, suppliers, products, employees, stock balances and movements, purchase orders, goods receipts, inter-warehouse transfers and inventory checks.
 
-1. `sql/01_schema.sql` — `warehouse_management` деректер қорын және 15 кестені жасайды.
-2. `sql/02_seed_data.sql` — демонстрациялық тест деректерін енгізеді.
-3. `sql/03_analytics_queries.sql` — аналитикалық SQL сұраныстарын іске қосады.
+## Execution order
 
-`sql/04_demo_dml.sql` файлын DML командаларын көрсету үшін тест деректер қорында бөлек орындаңыз. Соңында транзакция ROLLBACK болады. Schema скрипті жобаның кестелерін қайта жасайды, сондықтан production базасында орындамаңыз.
+Run the scripts in MySQL Workbench or MySQL CLI:
 
-## SQL тақырыптары
-- SELECT және сүзу: WHERE, BETWEEN, IN, LIKE, ORDER BY, LIMIT
-- Агрегаттар: COUNT, SUM, AVG, MIN, MAX
-- GROUP BY және HAVING
-- INNER, LEFT, RIGHT JOIN және UNION арқылы FULL OUTER JOIN баламасы
-- Көп кестелі JOIN
-- CASE WHEN
-- UPDATE, DELETE, ALTER TABLE, DROP TABLE мысалдары
-- Қор құны, азайған қалдық, deadstock және жеткізушілер рейтингі KPI
+1. `sql/01_schema.sql` — creates the `warehouse_management` database and 15 tables.
+2. `sql/02_seed_data.sql` — inserts synthetic demonstration data.
+3. `sql/03_analytics_queries.sql` — runs filtering, aggregation, GROUP BY/HAVING, JOIN, CASE and KPI examples.
+4. `sql/04_demo_dml.sql` — optional DML demonstration; run separately on a test database. It ends with ROLLBACK.
 
-## Құжаттама
-- [Толық есеп — final_report.md](docs/final_report.md)
-- [Қорғау презентациясының 10 слайды — presentation.md](docs/presentation.md)
-- [ERD диаграммасы — erd.md](docs/erd.md)
-- [Іске қосу нұсқаулығы — START_HERE.txt](docs/START_HERE.txt)
+**Important:** the schema script drops and recreates the project's tables. Do not run it against a production database.
 
-Word есебі (`.docx`), PowerPoint презентациясы (`.pptx`) және графикалық ERD суреті толық ZIP жинағында да бар: [ZIP архивті осы чаттан жүктеу](sandbox:/mnt/data/CASE11_Warehouse_Management_Kopzhasar_Edil.zip).
+## SQL topics
 
-## Деректер қорының моделі
-15 негізгі кесте: `warehouses`, `warehouse_locations`, `categories`, `suppliers`, `products`, `employees`, `warehouse_stock`, `stock_movements`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items`, `stock_transfers`, `stock_transfer_items`, `inventory_checks`.
+- Filtering: WHERE, BETWEEN, IN, LIKE, ORDER BY, LIMIT
+- Aggregation: COUNT, SUM, AVG, MIN, MAX
+- GROUP BY and HAVING
+- INNER, LEFT, RIGHT JOIN and FULL OUTER JOIN equivalent via UNION
+- Multi-table JOINs and CASE WHEN
+- UPDATE, DELETE, ALTER TABLE and DROP TABLE examples
+- Inventory value, low-stock alerts, deadstock and supplier ranking KPIs
 
-PK/FK байланыстары және UNIQUE, NOT NULL, DEFAULT, CHECK шектеулері деректер тұтастығын сақтауға арналған. Тест жазбалары синтетикалық және оқу мақсатына арналған.
+## Documentation
+
+- [Full report](docs/final_report.md)
+- [10-slide presentation content](docs/presentation.md)
+- [ERD relationship diagram](docs/erd.md)
+- [Getting started](docs/START_HERE.txt)
+
+This repository contains editable Markdown documentation for the report and presentation and a Mermaid ERD. The complete ZIP package supplied with the project contains the original Word report (`.docx`), PowerPoint presentation (`.pptx`) and graphical ERD image (`.png`).
+
+## Data model
+
+15 core tables: `warehouses`, `warehouse_locations`, `categories`, `suppliers`, `products`, `employees`, `warehouse_stock`, `stock_movements`, `purchase_orders`, `purchase_order_items`, `goods_receipts`, `goods_receipt_items`, `stock_transfers`, `stock_transfer_items`, `inventory_checks`.
+
+Primary and foreign keys define relationships. UNIQUE, NOT NULL, DEFAULT and CHECK constraints help maintain data integrity. All sample records are synthetic and intended for education.
