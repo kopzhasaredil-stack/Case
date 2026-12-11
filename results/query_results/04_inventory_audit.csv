@@ -1,0 +1,5 @@
+warehouse,sku,system_qty,counted_qty,difference_qty,result
+Almaty Central,EL-001,25,24,-1,SHORTAGE
+Almaty Central,HA-002,4,4,0,MATCH
+Astana Regional,FU-001,16,15,-1,SHORTAGE
+Shymkent Regional,EL-002,6,6,0,MATCH
