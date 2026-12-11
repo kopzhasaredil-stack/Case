@@ -1,19 +1,25 @@
-# CASE 11 - Warehouse Management System
+# CASE 11 — Қойма басқару жүйесі
 
-**Орындаған:** Копжасар Еділ | **Тексерген:** Зұпар А.М | **Тобы:** 26 Lab | **Пән:** SQL
+**Орындаған:** Копжасар Еділ | **Тексерген:** Зұпар А.М | **Тобы:** 26 Lab | **Пәні:** SQL
 
-## Goal
-Design a relational MySQL database for a distributor's central and regional warehouses. The database covers warehouse locations, products, suppliers, employees, stock quantities, reservations, purchasing, receiving, transfers and inventory audits.
+## Жобаның мақсаты
 
-## Business objectives
-- Track physical and available inventory across warehouses.
-- Identify products at or below their reorder thresholds.
-- Trace stock movements to employee, product, warehouse, date and reference.
-- Record purchase orders, deliveries, damaged items and put-away locations.
-- Compare system stock with counted inventory and support management KPIs.
+Дистрибьюторлық компанияның орталық және аймақтық қоймаларына арналған MySQL реляциялық деректер қорын жобалау. Деректер қоры қоймалардың орналасуын, тауарларды, жеткізушілерді, қызметкерлерді, тауар қалдықтарын, резервтелген қорды, сатып алуды, тауар қабылдауды, қоймалар арасындағы ауыстыруды және түгендеуді қамтиды.
 
-## Scope
-15 core entities, SQL schema and test data, integrity constraints, categorized queries, ERD, report and defense presentation. Test records are synthetic. Integrations, authentication, barcode devices and deployment are outside the coursework scope.
+## Бизнес-міндеттер
 
-## Platform
-MySQL 8.0+, InnoDB, utf8mb4. Execute schema, seed data and query scripts in the order described in README.
+- Әр қоймадағы нақты және қолжетімді тауар қорын бақылау.
+- Қайта тапсырыс беру шегіне жеткен немесе одан төмендеген тауарларды анықтау.
+- Тауар қозғалысын қызметкер, өнім, қойма, күн және операцияға қатысты құжат бойынша қадағалау.
+- Сатып алу тапсырыстарын, жеткізілімдерді, бүлінген тауарларды және сақтау орындарын тіркеу.
+- Деректер қорындағы қалдықты түгендеу кезінде нақты санмен салыстыру және басқарушылық көрсеткіштерді есептеу.
+
+## Жобаның қамту аясы
+
+Жоба 15 негізгі кестені, SQL схемасын және тестілік мәліметтерді, тұтастық шектеулерін, тақырыптарға бөлінген сұраныстарды, ERD диаграммасын, есепті және жобаны қорғауға арналған презентацияны қамтиды.
+
+Тестілік жазбалар оқу мақсатында жасалған. Сыртқы жүйелермен интеграция, пайдаланушыларды аутентификациялау, штрих-код құрылғылары және жүйені өндірістік ортаға енгізу осы оқу жобасының шеңберіне кірмейді.
+
+## Техникалық платформа
+
+MySQL 8.0 немесе одан жоғары нұсқасы, InnoDB сақтау механизмі және utf8mb4 кодтамасы қолданылады. Схеманы, бастапқы мәліметтерді және сұраныстарды README файлында көрсетілген ретпен орындау қажет.
