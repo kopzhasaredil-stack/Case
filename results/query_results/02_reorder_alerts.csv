@@ -1,0 +1,6 @@
+warehouse,sku,product,available_qty,reorder_level,suggested_gap
+Almaty Central,EL-003,Wireless keyboard,11,20,9
+Almaty Central,HA-002,Air purifier,4,5,1
+Almaty Central,OF-002,Laser toner,9,15,6
+Astana Regional,EL-001,Laptop Pro 14,7,8,1
+Shymkent Regional,EL-002,Monitor 27 inch,6,12,6
