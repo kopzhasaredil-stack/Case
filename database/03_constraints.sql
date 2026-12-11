@@ -1,20 +1,20 @@
--- CASE 11 | Constraint inventory and validation checks
--- The schema file contains PK, FK, UNIQUE, NOT NULL, DEFAULT and CHECK declarations.
+-- CASE 11 | Шектеулер тізімі және тексеру сұраныстары
+-- Схема файлында PK, FK, UNIQUE, NOT NULL, DEFAULT және CHECK шектеулері анықталған.
 USE warehouse_management;
 
--- List foreign-key relationships.
+-- Сыртқы кілттер арқылы орнатылған байланыстарды көрсету.
 SELECT TABLE_NAME, CONSTRAINT_NAME, COLUMN_NAME, REFERENCED_TABLE_NAME, REFERENCED_COLUMN_NAME
 FROM information_schema.KEY_COLUMN_USAGE
 WHERE TABLE_SCHEMA = DATABASE() AND REFERENCED_TABLE_NAME IS NOT NULL
 ORDER BY TABLE_NAME, CONSTRAINT_NAME;
 
--- List unique and primary-key constraints.
+-- Бірегей және бастапқы кілт шектеулерін көрсету.
 SELECT TABLE_NAME, CONSTRAINT_NAME, CONSTRAINT_TYPE
 FROM information_schema.TABLE_CONSTRAINTS
 WHERE CONSTRAINT_SCHEMA = DATABASE() AND CONSTRAINT_TYPE IN ('PRIMARY KEY','UNIQUE')
 ORDER BY TABLE_NAME, CONSTRAINT_TYPE;
 
--- List CHECK clauses where supported by the installed MySQL version.
+-- Орнатылған MySQL нұсқасы қолдайтын CHECK шарттарын көрсету.
 SELECT tc.TABLE_NAME, tc.CONSTRAINT_NAME, cc.CHECK_CLAUSE
 FROM information_schema.TABLE_CONSTRAINTS tc
 JOIN information_schema.CHECK_CONSTRAINTS cc
