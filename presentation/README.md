@@ -1,3 +1,5 @@
-# Presentation Files
+# Презентация материалдары
 
-The 10-slide editable presentation outline is in final_presentation.md. The rendered PDF and editable PowerPoint deck are included in the complete project ZIP archive delivered in this conversation. The slide deck covers project goals, business problem, the 15-table model, ERD, workflows, SQL topics, KPIs, recommendations and conclusion.
+10 слайдтан тұратын, өңдеуге болатын презентацияның мәтіндік нұсқасы `final_presentation.md` файлында орналасқан. Дайын PDF және өңдеуге болатын PowerPoint презентациясы толық жоба ZIP архивіне енгізілген.
+
+Презентацияда жобаның мақсаты, бизнес-мәселе, 15 кестеден тұратын деректер қорының моделі, ERD диаграммасы, жұмыс үдерістері, SQL тақырыптары, негізгі көрсеткіштер, ұсыныстар және қорытынды қамтылған.
